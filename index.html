@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AgriTech Ghana connects farmers directly with customers. Discover fresh produce, compare prices and contact sellers.">
+  <title>AgriTech Ghana | From Farm to You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="home-page">
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="AgriTech Ghana home">
+      <span class="brand-mark">🌱</span><span>AgriTech<span class="brand-green"> Ghana</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="mainNav">
+      <a href="#marketplace">Marketplace</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#about">About us</a>
+      <a href="login.html" class="login-link">Login</a>
+      <button class="nav-cta" id="sellNavBtn">Sell produce</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> A better connection between farms and homes</div>
+        <h1>Fresh from the farm.<br><span>Closer to your table.</span></h1>
+        <p>Buy fresh produce directly from farmers across Ghana. Better prices for customers, better markets for farmers, and less food going to waste.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#marketplace">Explore produce <span>→</span></a>
+          <button class="btn btn-light" id="heroSellBtn">I'm a farmer</button>
+        </div>
+        <div class="hero-proof"><div class="avatar-stack"><i>👩🏾‍🌾</i><i>👨🏿‍🌾</i><i>👩🏿‍🌾</i></div><span>Helping farmers reach more customers</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo" role="img" aria-label="Fresh vegetables at a market"></div>
+        <div class="floating-card price-card"><span class="mini-icon">↗</span><div><strong>Direct connection</strong><small>Farmer to customer</small></div></div>
+        <div class="floating-card fresh-card"><span class="fresh-icon">🥬</span><div><strong>Fresh produce</strong><small>Listed by local farmers</small></div></div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div><strong>01</strong><span>Discover local produce</span></div>
+      <div><strong>02</strong><span>Compare fair prices</span></div>
+      <div><strong>03</strong><span>Contact farmers directly</span></div>
+    </section>
+
+    <section class="market-section section-wrap" id="marketplace">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE MARKETPLACE</div><h2>Find what’s fresh</h2><p>Explore produce listed by farmers and suppliers.</p></div>
+        <button class="btn btn-primary" id="sellMarketBtn">＋ List your produce</button>
+      </div>
+      <div class="market-tools">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search tomatoes, maize, cassava..." aria-label="Search produce"></label>
+        <select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option><option value="Vegetables">Vegetables</option><option value="Fruits">Fruits</option><option value="Grains">Grains</option><option value="Tubers">Tubers</option></select>
+        <select id="locationFilter" aria-label="Filter by location"><option value="all">All locations</option></select>
+        <select id="sortFilter" aria-label="Sort produce"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name: A–Z</option></select>
+      </div>
+      <div class="results-line"><span id="resultCount">Showing produce</span><button class="text-button" id="clearFilters">Clear filters</button></div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><div>🧺</div><h3>No produce found</h3><p>Try another search or clear your filters.</p><button class="btn btn-light" id="emptyClear">Clear filters</button></div>
+    </section>
+
+    <section class="farmer-banner section-wrap">
+      <div class="banner-copy"><div class="eyebrow light-eyebrow">FOR GHANAIAN FARMERS</div><h2>Your harvest deserves<br>a bigger market.</h2><p>Reach customers beyond your community. Create a listing in minutes and let buyers contact you directly.</p><button class="btn btn-white" id="bannerSellBtn">Start selling <span>→</span></button></div>
+      <div class="banner-art" aria-hidden="true"><div class="sun"></div><div class="field field-one"></div><div class="field field-two"></div><div class="field field-three"></div><div class="plant">🌾</div></div>
+    </section>
+
+    <section class="how-section section-wrap" id="how-it-works">
+      <div class="section-heading centered"><div><div class="eyebrow">SIMPLE BY DESIGN</div><h2>Good things grow together</h2><p>A simple way to connect the people who grow food with the people who need it.</p></div></div>
+      <div class="steps-grid">
+        <article class="step-card"><div class="step-icon">🔎</div><span>01 / DISCOVER</span><h3>Find local produce</h3><p>Search by product, category or location to find what you need.</p></article>
+        <article class="step-card"><div class="step-icon">🌱</div><span>02 / LIST</span><h3>Farmers share harvests</h3><p>Farmers add produce, quantity, price and their contact details.</p></article>
+        <article class="step-card"><div class="step-icon">🤝</div><span>03 / CONNECT</span><h3>Talk and agree</h3><p>Customers contact sellers directly to discuss orders and delivery.</p></article>
+      </div>
+    </section>
+  </div>
+</section>
+  </div>
+</section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">🌱</span><span>AgriTech<span class="brand-green"> Ghana</span></span></a><p>Growing connections. Reducing waste. Supporting Ghanaian farmers.</p><span class="copyright">© <span id="year"></span> AgriTech Ghana</span></footer>
+
+  <div class="modal-backdrop hidden" id="listingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <div class="eyebrow">JOIN THE MARKETPLACE</div><h2 id="modalTitle">List your produce</h2><p class="modal-intro">Share a few details so customers can find and contact you.</p>
+      <form id="listingForm">
+        <div class="form-grid">
+          <label>Produce name<input name="name" required maxlength="45" placeholder="e.g. Fresh tomatoes"></label>
+          <label>Category<select name="category" required><option value="">Choose category</option><option>Vegetables</option><option>Fruits</option><option>Grains</option><option>Tubers</option></select></label>
+          <label>Price (GH₵)<input name="price" type="number" min="0.01" step="0.01" required placeholder="e.g. 45"></label>
+          <label>Unit<input name="unit" required maxlength="20" placeholder="e.g. per crate, per bag"></label>
+          <label>Available quantity<input name="quantity" required maxlength="30" placeholder="e.g. 20 crates"></label>
+          <label>Location in Ghana<input name="location" required maxlength="40" placeholder="e.g. Techiman"></label>
+          <label>Farmer / farm name<input name="seller" required maxlength="45" placeholder="Your name or farm name"></label>
+          <label>Phone / WhatsApp<input name="phone" type="tel" required maxlength="20" placeholder="e.g. 024 000 0000"></label>
+        </div>
+        <label class="full-label">Short description<textarea name="description" rows="3" maxlength="180" placeholder="Tell buyers a little about your produce..."></textarea></label>
+        <p class="form-note">Demo note: listings are saved in this browser only. A live service needs a secure database and user accounts.</p>
+        <button class="btn btn-primary submit-btn" type="submit">Publish listing <span>→</span></button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
