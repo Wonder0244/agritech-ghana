@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Share your harvest with customers across Ghana on AgriTech Ghana.">
+  <title>For Farmers | AgriTech Ghana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">🌱</span><span>AgriTech<span class="brand-green"> Ghana</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-controls="mainNav" aria-expanded="false">☰</button>
+    <nav id="mainNav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="marketplace.html">Marketplace</a>
+      <a href="farmer.html" aria-current="page">For farmers</a><a href="login.html" id="loginNavLink">Login</a>
+    </nav>
+  </header>
+  <main class="farmer-page section-wrap">
+    <section class="farmer-intro">
+      <div class="eyebrow">FOR GHANAIAN FARMERS</div>
+      <h1>Give your harvest<br>a bigger market.</h1>
+      <p>Share what you have available and help customers find fresh local produce. Add your contact details so buyers can reach you directly.</p>
+      <a class="btn btn-light" href="marketplace.html">Browse the marketplace</a>
+    </section>
+    <section class="farmer-form-panel">
+      <div class="eyebrow">JOIN THE MARKETPLACE</div>
+      <h2>List your produce</h2>
+      <p class="modal-intro">Tell customers what is available from your farm.</p>
+      <form id="listingForm">
+        <div class="form-grid">
+          <label>Produce name<input name="name" required maxlength="45" placeholder="e.g. Fresh tomatoes"></label>
+          <label>Category<select name="category" required><option value="">Choose category</option><option>Vegetables</option><option>Fruits</option><option>Grains</option><option>Tubers</option></select></label>
+          <label>Price (GH₵)<input name="price" type="number" min="0.01" step="0.01" required placeholder="e.g. 45"></label>
+          <label>Unit<input name="unit" required maxlength="20" placeholder="e.g. per crate, per bag"></label>
+          <label>Available quantity<input name="quantity" required maxlength="30" placeholder="e.g. 20 crates"></label>
+          <label>Location in Ghana<input name="location" required maxlength="40" placeholder="e.g. Techiman"></label>
+          <label>Farmer / farm name<input name="seller" required maxlength="45" placeholder="Your name or farm name"></label>
+          <label>Phone / WhatsApp<input name="phone" type="tel" required maxlength="20" placeholder="e.g. 024 000 0000"></label>
+        </div>
+        <label class="full-label">Short description<textarea name="description" rows="3" maxlength="180" placeholder="Tell buyers a little about your produce..."></textarea></label>
+        <p class="form-note">Demo listings are saved in this browser only.</p>
+        <button class="btn btn-primary submit-btn" type="submit">Publish listing <span>→</span></button>
+      </form>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="index.html"><span class="brand-mark">🌱</span><span>AgriTech<span class="brand-green"> Ghana</span></span></a><p>Growing connections. Reducing waste. Supporting Ghanaian farmers.</p></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="home-auth.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

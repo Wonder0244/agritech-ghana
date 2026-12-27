@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse fresh produce from farmers across Ghana.">
+  <title>Marketplace | AgriTech Ghana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">🌱</span><span>AgriTech<span class="brand-green"> Ghana</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-controls="mainNav" aria-expanded="false">☰</button>
+    <nav id="mainNav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="marketplace.html" aria-current="page">Marketplace</a>
+      <a href="farmer.html">For farmers</a>
+      <a href="login.html" id="loginNavLink">Login</a>
+      <a class="nav-cta" href="farmer.html">Sell produce</a>
+    </nav>
+  </header>
+  <main>
+    <section class="market-section section-wrap">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE MARKETPLACE</div><h1>Find what’s fresh</h1><p>Explore produce listed by farmers and suppliers across Ghana.</p></div>
+        <a class="btn btn-primary" href="farmer.html">＋ List your produce</a>
+      </div>
+      <div class="market-tools">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search tomatoes, maize, cassava..." aria-label="Search produce"></label>
+        <select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option><option>Vegetables</option><option>Fruits</option><option>Grains</option><option>Tubers</option></select>
+        <select id="locationFilter" aria-label="Filter by location"><option value="all">All locations</option></select>
+        <select id="sortFilter" aria-label="Sort produce"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name: A–Z</option></select>
+      </div>
+      <div class="results-line"><span id="resultCount">Showing produce</span><button class="text-button" id="clearFilters">Clear filters</button></div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><div>🧺</div><h2>No produce found</h2><p>Try another search or clear your filters.</p><button class="btn btn-light" id="emptyClear">Clear filters</button></div>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="index.html"><span class="brand-mark">🌱</span><span>AgriTech<span class="brand-green"> Ghana</span></span></a><p>Growing connections. Reducing waste. Supporting Ghanaian farmers.</p></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="home-auth.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
