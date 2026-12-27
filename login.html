@@ -6,7 +6,7 @@
   <title>Login | AgriTech Ghana</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="auth-page">
+<body class="auth-page" data-auth-mode="login">
 
   <main class="auth-container">
     <div class="auth-content">
@@ -17,17 +17,18 @@
         <h1>Welcome back</h1>
         <p>Log in to your AgriTech account.</p>
 
-        <form class="auth-form">
+        <form class="auth-form" id="authForm">
           <label>Email address
-            <input type="email" placeholder="Enter your email" required>
+            <input type="email" name="email" autocomplete="email" placeholder="Enter your email" required>
           </label>
 
           <label>Password
-            <input type="password" placeholder="Enter your password" required>
+            <input type="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
           </label>
 
-          <button type="button" class="auth-button">Log in</button>
+          <button type="submit" class="auth-button" id="authSubmit">Log in</button>
         </form>
+        <p class="auth-message" id="authMessage" role="status" aria-live="polite" hidden></p>
 
         <p class="auth-switch">
           Don't have an account? <a href="register.html">Register here</a>
@@ -46,5 +47,8 @@
     </div>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth.js"></script>
 </body>
 </html>

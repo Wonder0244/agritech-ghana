@@ -16,12 +16,12 @@
     <a class="brand" href="#" aria-label="AgriTech Ghana home">
       <span class="brand-mark">🌱</span><span>AgriTech<span class="brand-green"> Ghana</span></span>
     </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-controls="mainNav" aria-expanded="false">☰</button>
     <nav id="mainNav">
       <a href="#marketplace">Marketplace</a>
       <a href="#how-it-works">How it works</a>
       <a href="#about">About us</a>
-      <a href="login.html" class="login-link">Login</a>
+      <a href="login.html" class="login-link" id="loginNavLink">Login</a>
       <button class="nav-cta" id="sellNavBtn">Sell produce</button>
     </nav>
   </header>
@@ -80,10 +80,12 @@
         <article class="step-card"><div class="step-icon">🤝</div><span>03 / CONNECT</span><h3>Talk and agree</h3><p>Customers contact sellers directly to discuss orders and delivery.</p></article>
       </div>
     </section>
-  </div>
-</section>
-  </div>
-</section>
+    <section class="about-section" id="about">
+      <div class="section-wrap about-inner">
+        <div><div class="eyebrow">WHY AGRITECH GHANA?</div><h2>Technology that works for people.</h2></div>
+        <p>We help farmers reach more customers and make it easier to find fresh food across Ghana. Direct connections can create more opportunities and help reduce waste.</p>
+      </div>
+    </section>
   </main>
 
   <footer><a class="brand footer-brand" href="#"><span class="brand-mark">🌱</span><span>AgriTech<span class="brand-green"> Ghana</span></span></a><p>Growing connections. Reducing waste. Supporting Ghanaian farmers.</p><span class="copyright">© <span id="year"></span> AgriTech Ghana</span></footer>
@@ -111,6 +113,9 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="home-auth.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
