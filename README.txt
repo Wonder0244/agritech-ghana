@@ -1,23 +1,41 @@
-# AgriTech Ghana demo website
+AgriTech Ghana
 
-## Run it
-1. Download and extract `agritech-ghana-website.zip`.
-2. Open `index.html` in a modern browser.
-3. No build tools or installation are required.
+Run the website
+Serve this folder from GitHub Pages or another static web host. Supabase
+authentication uses browser requests and needs an internet connection.
 
-## Included features
-- Responsive landing page and produce marketplace
-- Search by produce, farmer, description or location
-- Category and location filters; price/name sorting
-- Farmer listing form with basic validation
-- Listings persist in the current browser using localStorage
-- Contact farmer opens WhatsApp with a pre-filled enquiry
-- Mobile navigation and responsive layout
+Connect Supabase
+1. Create a Supabase project.
+2. In Project Settings -> API, copy the Project URL and publishable key.
+   The legacy anon key can also be used. Do not use a secret or service_role key.
+3. Open supabase-config.js and replace both PASTE_YOUR... values.
+4. In Supabase Authentication URL Configuration, set Site URL to your GitHub
+   Pages site, for example https://YOUR-NAME.github.io/YOUR-REPOSITORY/.
+5. Add that same site URL and the login page URL to Redirect URLs:
+   https://YOUR-NAME.github.io/YOUR-REPOSITORY/**
+   https://YOUR-NAME.github.io/YOUR-REPOSITORY/login.html
+6. Keep email confirmation enabled. Supabase will send new users a confirmation
+   email, then return them to the login page.
+7. Publish the files in this folder with GitHub Pages and open the live site.
 
-## Important: demo vs production
-This is a working front-end prototype. It does not yet have shared cloud data, real farmer/customer accounts, admin moderation, delivery management, or payment processing. Listings are stored only in the browser/device where they are created. To launch publicly, connect it to a backend/database (for example Firebase or Supabase), add authentication and server-side validation, and integrate a payment provider such as a suitable Ghana-supported mobile-money gateway. Do not collect payment credentials directly in this static website.
+Account behavior
+Registration creates an email/password account and stores the name, phone, and
+farmer/customer choice as Supabase user metadata. Login sends the signed-in user
+to the marketplace homepage. The homepage changes Login to Sign out while a
+session is active.
 
-## Customise
-- Edit sample products in `script.js` (`initialProducts`).
-- Change colours and layout in `style.css`.
-- Change page sections and form fields in `index.html`.
+This is an authentication connection, not a separate dashboard. The ZIP shared
+for this project contains index.html, login.html, and register.html. The
+marketplace listings still use browser-local storage and are not shared between
+visitors or devices. A future dashboard and shared listings need database tables.
+
+Included files
+index.html          Homepage and marketplace
+login.html          Supabase email/password login
+register.html       Supabase account registration
+auth.js             Sign-in and registration behavior
+home-auth.js        Homepage session and sign-out link
+supabase-config.js  Project URL and browser publishable key
+style.css           Shared responsive design
+script.js           Marketplace, filters, listing popup and mobile navigation
+farm.jpg            Vegetable photograph

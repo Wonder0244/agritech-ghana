@@ -8,7 +8,6 @@ const initialProducts = [
  {id:7,name:"Brown beans",category:"Grains",price:360,unit:"per 100kg bag",quantity:"10 bags",location:"Bolgatanga",seller:"Upper East Agro",phone:"0240000007",description:"Quality dried beans, ready for sale.",emoji:"🫘",style:"grain"},
  {id:8,name:"Sweet potatoes",category:"Tubers",price:75,unit:"per sack",quantity:"22 sacks",location:"Cape Coast",seller:"Coastal Roots",phone:"0240000008",description:"Fresh sweet potatoes.",emoji:"🍠",style:"tuber"}
 ];
-
 const STORE_KEY="agritech_ghana_listings_v1";
 let products=loadProducts();
 const grid=document.getElementById("productGrid");
@@ -59,13 +58,33 @@ function contactSeller(id){
  const url=`https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
  window.open(url,"_blank","noopener,noreferrer");
 }
-function showModal(){modal.classList.remove("hidden");document.body.style.overflow="hidden";setTimeout(()=>form.elements.name.focus(),50)}
-function hideModal(){modal.classList.add("hidden");document.body.style.overflow=""}
+let previousFocus=null;
+function showModal(){
+ previousFocus=document.activeElement;
+ modal.classList.remove("hidden");
+ document.body.style.overflow="hidden";
+ form.elements.name.focus();
+}
+function hideModal(){
+ if(modal.classList.contains("hidden"))return;
+ modal.classList.add("hidden");
+ document.body.style.overflow="";
+ if(previousFocus)previousFocus.focus();
+}
 function showToast(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),3000)}
 ["sellNavBtn","heroSellBtn","sellMarketBtn","bannerSellBtn"].forEach(id=>document.getElementById(id).addEventListener("click",showModal));
 document.getElementById("closeModal").addEventListener("click",hideModal);
 modal.addEventListener("click",e=>{if(e.target===modal)hideModal()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")hideModal()});
+document.addEventListener("keydown",e=>{
+ if(modal.classList.contains("hidden"))return;
+ if(e.key==="Escape"){hideModal();return}
+ if(e.key==="Tab"){
+  const fields=[...modal.querySelectorAll("button, input, select, textarea, a[href]")].filter(el=>!el.disabled);
+  const first=fields[0],last=fields[fields.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+ }
+});
 [search,category,locationSelect,sort].forEach(el=>el.addEventListener(el===search?"input":"change",render));
 function clearFilters(){search.value="";category.value="all";locationSelect.value="all";sort.value="featured";render()}
 document.getElementById("clearFilters").addEventListener("click",clearFilters);
@@ -84,7 +103,10 @@ form.addEventListener("submit",e=>{
  try{saveProducts()}catch(err){products.shift();showToast("Could not save listing. Check browser storage.");return}
  refreshLocations();clearFilters();hideModal();form.reset();document.getElementById("marketplace").scrollIntoView({behavior:"smooth"});showToast("Your produce listing has been published!");
 });
-document.getElementById("menuToggle").addEventListener("click",()=>document.getElementById("mainNav").classList.toggle("open"));
+document.getElementById("menuToggle").addEventListener("click",()=>{
+ const open=document.getElementById("mainNav").classList.toggle("open");
+ document.getElementById("menuToggle").setAttribute("aria-expanded",String(open));
+});
 document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("mainNav").classList.remove("open")));
 document.getElementById("year").textContent=new Date().getFullYear();
 refreshLocations();render();
