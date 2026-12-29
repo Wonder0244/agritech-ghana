@@ -34,6 +34,14 @@
 
   if (!form || !submit) return;
   const mode = document.body.dataset.authMode;
+  const returnTo = new URLSearchParams(window.location.search).get("returnTo");
+  const returnPath = ["marketplace.html", "farmer.html"].includes(returnTo)
+    ? returnTo
+    : "index.html";
+  const registerLink = document.querySelector(".auth-switch a");
+  if (mode === "login" && returnPath !== "index.html" && registerLink) {
+    registerLink.href = `register.html?returnTo=${encodeURIComponent(returnPath)}`;
+  }
   const supabaseClient = (() => {
     try { return client(); } catch (error) { return error; }
   })();
@@ -61,7 +69,7 @@
           email: String(fields.get("email")).trim(),
           password,
           options: {
-            emailRedirectTo: new URL("login.html", window.location.href).href,
+            emailRedirectTo: new URL(`login.html${returnPath !== "index.html" ? `?returnTo=${encodeURIComponent(returnPath)}` : ""}`, window.location.href).href,
             data: {
               full_name: String(fields.get("fullName")).trim(),
               phone: String(fields.get("phone")).trim(),
@@ -71,8 +79,8 @@
         });
         if (error) throw error;
         if (data.session) {
-          showMessage("Your account is ready. Taking you to the marketplace…", "success");
-          window.location.assign("index.html");
+          showMessage("Your account is ready. Redirecting…", "success");
+          window.location.assign(returnPath);
         } else {
           showMessage("Account created. Check your email and confirm your address, then sign in.", "success");
           submit.disabled = false;
@@ -84,7 +92,7 @@
           password: String(fields.get("password"))
         });
         if (error) throw error;
-        window.location.assign("index.html");
+        window.location.assign(returnPath);
       }
     } catch (error) {
       showMessage(friendlyError(error));

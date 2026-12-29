@@ -8,6 +8,7 @@ const initialProducts = [
  {id:7,name:"Brown beans",category:"Grains",price:360,unit:"per 100kg bag",quantity:"10 bags",location:"Bolgatanga",seller:"Upper East Agro",phone:"0240000007",description:"Quality dried beans, ready for sale.",emoji:"🫘",style:"grain"},
  {id:8,name:"Sweet potatoes",category:"Tubers",price:75,unit:"per sack",quantity:"22 sacks",location:"Cape Coast",seller:"Coastal Roots",phone:"0240000008",description:"Fresh sweet potatoes.",emoji:"🍠",style:"tuber"}
 ];
+
 const STORE_KEY="agritech_ghana_listings_v1";
 let products=loadProducts();
 const grid=document.getElementById("productGrid");
