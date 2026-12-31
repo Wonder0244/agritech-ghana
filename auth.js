@@ -79,7 +79,7 @@
         });
         if (error) throw error;
         if (data.session) {
-          showMessage("Your account is ready. Redirecting…", "success");
+          showMessage("Your account is ready. Taking you to the marketplace…", "success");
           window.location.assign(returnPath);
         } else {
           showMessage("Account created. Check your email and confirm your address, then sign in.", "success");
